@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Editing-bay palette: light by default, dark when the OS asks for it. */
+:root {
+  --ci-ink: 15 27 45;
+  --ci-paper: 243 245 247;
+  --ci-sheet: 255 255 255;
+  --ci-mute: 84 98 115;
+  --ci-rule: 216 222 229;
+  --ci-marker: 255 194 26;
+  --ci-cut: 229 72 77;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ci-ink: 232 237 243;
+    --ci-paper: 10 18 30;
+    --ci-sheet: 17 28 43;
+    --ci-mute: 150 164 181;
+    --ci-rule: 36 50 70;
+  }
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+@layer components {
+  .ci-wide {
+    letter-spacing: -0.01em;
+  }
+  .ci-tc {
+    font-variant-numeric: tabular-nums;
+  }
+  .ci-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marker focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+  .ci-btn-primary {
+    @apply ci-focus inline-flex items-center justify-center gap-2 rounded-md bg-marker px-5 py-3 text-base font-semibold text-[#0F1B2D] transition-colors hover:bg-[#FFD24D] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
